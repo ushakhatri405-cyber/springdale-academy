@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Springdale Academy - Fees Manager</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Springdale Academy</h1>
+            <p class="subtitle">School Fees Management System</p>
+        </header>
+
+        <!-- Dashboard Summary Cards -->
+        <section class="summary-cards">
+            <div class="card collected-card">
+                <h3>Total Collected</h3>
+                <p id="totalCollected" class="amount">₹0.00</p>
+            </div>
+            <div class="card pending-card">
+                <h3>Pending Amount</h3>
+                <p id="totalPending" class="amount">₹0.00</p>
+            </div>
+            <div class="card overdue-card">
+                <h3>Overdue Count</h3>
+                <p id="overdueCount" class="amount">0</p>
+            </div>
+        </section>
+
+        <!-- Add Student Section -->
+        <section class="form-section" id="studentSection">
+            <h2>Add New Student</h2>
+            <form id="studentForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="studentName">Student Name</label>
+                        <input type="text" id="studentName" placeholder="Enter student name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="studentClass">Class</label>
+                        <input type="text" id="studentClass" placeholder="e.g., 5th Grade" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="rollNo">Roll Number</label>
+                        <input type="text" id="rollNo" placeholder="e.g., 12345" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="monthlyFee">Monthly Tuition Fee (₹)</label>
+                        <input type="number" id="monthlyFee" step="1" min="0" placeholder="5000" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="transportFee">Transport Fee (₹)</label>
+                        <input type="number" id="transportFee" step="1" min="0" placeholder="1000" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="otherFees">Other Fees (₹)</label>
+                        <input type="number" id="otherFees" step="1" min="0" placeholder="500" value="0">
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Add Student</button>
+            </form>
+        </section>
+
+        <!-- Student List Section -->
+        <section class="history-section" id="studentListSection">
+            <h2>Your Children</h2>
+            <ul id="studentList" class="transaction-list">
+                <!-- Students will be added here -->
+            </ul>
+            <p id="noStudents" class="no-transactions">No students added yet. Add your first child above!</p>
+        </section>
+
+        <!-- Generate Monthly Fees Section -->
+        <section class="form-section" id="generateFeesSection">
+            <h2>Generate Monthly Fees</h2>
+            <form id="generateFeesForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="feeMonth">Select Month</label>
+                        <input type="month" id="feeMonth" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="dueDay">Due Day of Month</label>
+                        <input type="number" id="dueDay" min="1" max="28" value="5" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Generate Fees for All Students</button>
+            </form>
+        </section>
+
+        <!-- Payment List Section -->
+        <section class="history-section" id="paymentSection">
+            <h2>Payment History</h2>
+            <div class="filter-group">
+                <select id="filterStudent">
+                    <option value="all">All Students</option>
+                </select>
+                <select id="filterStatus">
+                    <option value="all">All Status</option>
+                    <option value="Paid">Paid</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Overdue">Overdue</option>
+                </select>
+                <select id="filterMonth">
+                    <option value="all">All Months</option>
+                </select>
+            </div>
+            <ul id="paymentList" class="transaction-list">
+                <!-- Payments will be added here -->
+            </ul>
+            <p id="noPayments" class="no-transactions">No payments recorded yet. Generate fees above!</p>
+        </section>
+
+        <!-- Actions Section -->
+        <section class="actions-section">
+            <button id="exportExcel" class="btn btn-success">Export to Excel</button>
+            <button id="printReceipts" class="btn btn-info">Print Receipts</button>
+            <button id="clearAll" class="btn btn-danger">Clear All Data</button>
+        </section>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
